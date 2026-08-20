@@ -1,1 +1,22 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Cal+Sans&family=Michroma&display=swap');
+
+:root {
+    --green-gradient: linear-gradient(90deg,rgba(38, 153, 115, 1) 0%, rgba(72, 184, 116, 1) 50%, rgba(96, 196, 90, 1) 100%);
+    --gray-top-bottom: linear-gradient(90deg, rgba(44, 56, 53, 1) 0%, rgba(18, 23, 19, 1) 50%, rgba(49, 61, 52, 1) 74%, rgba(44, 56, 53, 1) 100%);
+    --body-gray: radial-gradient(circle,rgba(61, 61, 61, 1) 0%, rgba(66, 66, 66, 1) 50%, rgba(46, 48, 46, 1) 100%);
+    
+    
+    * {
+        font-family: "Michroma", sans-serif;
+        font-weight: 400;
+        font-style: bold;
+        color: white;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+}
+

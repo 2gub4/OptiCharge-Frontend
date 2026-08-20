@@ -1,0 +1,11 @@
+<footer>
+    <div class="footer-it" style="font-weight: 500;">OptiCharge Sp. z o.o.</div>
+    <div class="footer-it links-container">
+        <span class="links-label">Links</span>
+        <ul id="links-ul">
+            @for (link of links; track link[0]) {
+                <li><a href="{{link[1]}}" target="_blank">{{link[0]}}</a></li>
+            }
+        </ul>
+    </div>
+</footer>

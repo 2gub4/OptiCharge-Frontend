@@ -1,0 +1,12 @@
+<nav class="navbar">
+    <div class="links" #linksContainer>
+    <div class="glider" 
+            [style.transform]="'translateX(' + linksGliderLeft() + 'px)'" 
+            [style.width.px]="linksGliderWidth()"
+            [style.opacity]="linksGliderWidth() > 0 ? 1 : 0">
+    </div>
+    <button class="nav-button" routerLink="/home" routerLinkActive="active">Home</button>
+    <button class="nav-button" routerLink="/about" routerLinkActive="active">About Us</button>
+    <button class="nav-button" routerLink="/help" routerLinkActive="active">Contact Us</button>
+    </div>
+</nav>

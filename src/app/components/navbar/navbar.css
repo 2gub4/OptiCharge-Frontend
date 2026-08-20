@@ -1,0 +1,50 @@
+:host {
+
+    .navbar {
+      flex: 1;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1rem;
+      min-width: 0;
+    }
+    
+    .links {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      background-color: transparent;
+      border-radius: 9999px;
+      padding: 0.375rem;
+      position: relative;
+      white-space: nowrap;
+    }
+    
+    .nav-button {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      background-color: transparent;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.5rem 1rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: color 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    
+    .glider {
+      position: absolute;
+      left: 0;
+      top: 0.375rem;
+      height: calc(100% - 0.75rem);
+      background: var(--green-gradient);
+      border-radius: 14px;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+}
