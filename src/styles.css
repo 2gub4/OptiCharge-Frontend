@@ -2,7 +2,7 @@
 
 :root {
     --green-gradient: linear-gradient(90deg,rgba(38, 153, 115, 1) 0%, rgba(72, 184, 116, 1) 50%, rgba(96, 196, 90, 1) 100%);
-    --gray-top-bottom: linear-gradient(90deg, rgba(44, 56, 53, 1) 0%, rgba(18, 23, 19, 1) 50%, rgba(49, 61, 52, 1) 74%, rgba(44, 56, 53, 1) 100%);
+    --gray-top-bottom: linear-gradient(90deg, rgb(40, 52, 48) 0%, rgb(24, 29, 25) 50%, rgba(49, 61, 52, 1) 74%, rgb(39, 40, 40) 100%);
     --body-gray: radial-gradient(circle,rgba(61, 61, 61, 1) 0%, rgba(66, 66, 66, 1) 50%, rgba(46, 48, 46, 1) 100%);
     
     

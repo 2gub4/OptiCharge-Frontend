@@ -1,14 +1,15 @@
 :host {
-
-    .navbar {
-      flex: 1;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      padding: 0 1rem;
-      min-width: 0;
-    }
+  
+  .navbar {
+    flex: 1;
+    display: flex;
+    position: sticky;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    min-width: 0;
+  }
     
     .links {
       display: flex;

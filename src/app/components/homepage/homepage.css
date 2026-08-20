@@ -1,0 +1,21 @@
+.energy-mix-forecast {
+    display: inline-flex;
+    flex-direction: column;
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.energy-mix-forecast span {
+    font-size: 1.625rem; 
+    font-weight: 600; 
+    margin-bottom: 0.6rem;
+}
+
+.forecast-charts {
+    display: inline-flex;
+    flex-direction: row;
+    gap: 6rem;
+    align-items: center;
+    justify-content: center;
+}

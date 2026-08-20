@@ -1,0 +1,22 @@
+:host {
+    display: block;
+}
+
+.chart-plus-desc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.canvas-container {
+    position: relative;
+    height: 150px;
+    width: 150px;
+}
+
+.chart-plus-desc p {
+    margin: 0;
+    font-weight: 500;
+    font-size: 1rem;
+}
