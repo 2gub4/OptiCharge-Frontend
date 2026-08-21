@@ -1,0 +1,11 @@
+<form class="controls" (ngSubmit)="onSubmit()">
+    <div class="duration-selector">
+        <label>Duration:&nbsp;</label>
+        <div class="stepper-controls">
+            <button type="button" class="nav-btn" (click)="prev()" [disabled]="isFirst()">&#9664;</button>
+            <input type="text" [value]="chargingDurationHours.value + ` ${chargingDurationHours.value === 1? 'hour' : 'hours'}`" readonly>
+            <button type="button" class="nav-btn" (click)="next()" [disabled]="isLast()">&#9654;</button>
+        </div>
+    </div>
+    <button id="submit" type="submit">Calculate</button>
+</form>

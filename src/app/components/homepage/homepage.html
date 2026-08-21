@@ -1,8 +1,25 @@
-<div class="energy-mix-forecast">
-    <span>Energy mix forecast</span>
-    <div class="forecast-charts">
-        <app-energy-mix-chart></app-energy-mix-chart>
-        <app-energy-mix-chart></app-energy-mix-chart>
-        <app-energy-mix-chart></app-energy-mix-chart>
+<div class="main-div">
+    <div class="energy-mix-forecast">
+        <h2>Energy mix forecast</h2>
+        <div class="forecast-charts">
+            @for (it of its; track it) {
+                <app-energy-mix-chart></app-energy-mix-chart>
+            }
+        </div>
+    </div>
+    <div class="optimal-time-slot-search">
+        <h2>Clean Energy Charging</h2>
+        <app-charging-form></app-charging-form>
     </div>
 </div>
+<button (click)="getForecastData()" [disabled]="isLoading" style="background: var(--green-gradient);">TEST API CONNECTION</button>
+
+@if (isLoading) {
+    <p>Trwa pobieranie prognozy...</p>
+} @else if (apiResult !== null) {
+    <div class="result-display">
+        <p>{{apiResult}}</p>
+    </div>
+} @else if (hasError) {
+    <p style="color: red;">Wystąpił błąd podczas pobierania danych.</p> 
+}
