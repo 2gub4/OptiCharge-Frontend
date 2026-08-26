@@ -9,7 +9,7 @@
     flex-direction: column;
     background-color: rgba(0, 0, 0, 0.15);
     border-radius: 0.5rem;
-    padding: 1rem;
+    padding: 1.5rem;
 }
 
 h2 {
@@ -20,18 +20,42 @@ h2 {
 }
 
 .forecast-charts {
-    display: inline-flex;
+    display: flex;
     flex-direction: row;
-    gap: 6rem;
+    gap: 4rem;
     align-items: center;
     justify-content: center;
 }
 
 .optimal-time-slot-search {
+    max-width: 35%;
     display: inline-flex;
     flex-direction: column;
     align-items: center;
     background-color: rgba(0, 0, 0, 0.15);
     border-radius: 0.5rem;
-    padding: 1rem;
+    padding: 1.5rem;
+    box-sizing: border-box;
+}
+
+.info-section {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.info-section h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.info-section p {
+    margin-bottom: 1rem;
+}
+
+.disclaimer {
+    font-size: 0.55rem;
+    margin-top: auto;
+    width: 100%;
+    text-align: left;
 }

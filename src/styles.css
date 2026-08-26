@@ -3,21 +3,28 @@
 :root {
     --green-gradient: linear-gradient(90deg,rgba(38, 153, 115, 1) 0%, rgba(72, 184, 116, 1) 50%, rgba(96, 196, 90, 1) 100%);
     --gray-top-bottom: linear-gradient(90deg, rgb(40, 52, 48) 0%, rgb(24, 29, 25) 50%, rgba(49, 61, 52, 1) 74%, rgb(39, 40, 40) 100%);
-    --body-gray: radial-gradient(circle,rgba(61, 61, 61, 1) 0%, rgba(66, 66, 66, 1) 50%, rgba(46, 48, 46, 1) 100%);
-    
-    
-    * {
-        font-family: "Michroma", sans-serif;
-        font-weight: 400;
-        font-style: bold;
-        color: white;
-    }
-
-    body {
-        margin: 0;
-        padding: 0;
-        background: var(--body-gray);
-    }
-
+    --body-gray: radial-gradient(circle at 50% 50%, rgba(66, 66, 66, 1) 0%, rgba(61, 61, 61, 1) 50%, rgba(46, 48, 46, 1) 100%);
 }
 
+*, *::before, *::after {
+    box-sizing: border-box;
+    font-family: "Michroma", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: white;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background: var(--body-gray);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+}

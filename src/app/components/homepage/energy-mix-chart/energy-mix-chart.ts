@@ -1,5 +1,7 @@
-import { Component, ViewChild, ElementRef, OnDestroy, afterNextRender } from '@angular/core';
+import { Component, ViewChild, ElementRef, OnDestroy, Input, afterNextRender, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { Chart, ChartConfiguration, registerables } from 'chart.js/auto';
+import { EnergyMixPerDay } from '../../../models/energy-mix-per-day';
 
 Chart.register(...registerables);
 
@@ -43,36 +45,48 @@ Chart.register(...registerables);
         <canvas #chartCanvas></canvas>
       </div>
       <div class="chart-info">
-        <p style="margin-bottom: 0.25rem">{{date}}</p>
-        <p style="font-size: 1.4rem; font-weight: 500; color: var(--green-gradient);">{{perc}}%</p>
-        <span style="font-size: 0.75rem; font-weight: 300;">Clean energy percentage</span>
+        <p style="margin-bottom: 0.25rem">{{ date | date:'dd.MM.yyyy' }}</p>
+        <p style="font-size: 1.4rem; font-weight: 500; color: rgba(72, 184, 116, 1);">
+          {{cleanEnergyPercentage}}%
+          <span style="font-size: 1rem; font-weight: 300;">clean energy</span>
+        </p>
       </div>
     </div>
   `,
+  imports: [ DatePipe ]
 })
 export class EnergyMixChart implements OnDestroy {
   @ViewChild('chartCanvas') canv!: ElementRef<HTMLCanvasElement>
+  @Input() energyMixPerDay!: EnergyMixPerDay;
 
-  private readonly energyMixChartColors: string[] = [
-    '#FF5733',
-    '#33FF57',
-    '#3357FF',
-    'rgb(241, 196, 15)',
-    'rgb(155, 89, 182)',
-    '#1ABC9C',
-    'rgb(230, 126, 34)',
-    '#E74C3C',
-    'rgb(52, 73, 94)'
-  ];
+  private readonly energyColorMap: Record<string, string> = {
+    'Biomass': '#27AE60',
+    'Coal': '#2C3E50',
+    'Imports': '#95A5A6',
+    'Gas': '#A67C52',
+    'Nuclear': '#2980B9',
+    'Other': '#7F8C8D',
+    'Hydro': '#3498DB',
+    'Solar': '#1ABC9C',
+    'Wind': '#76D7C4'
+  };
 
   chart: Chart | undefined;
-  date: string = '2026-08-20';
+  date: string = '';
   labels: string[] = [];
-  data: number[] = [];
-  perc: number = 67.69;
+  percentages: number[] = [];
+  cleanEnergyPercentage: number = 0;
 
   constructor() {
     afterNextRender(() => this.buildChart());
+  }
+  
+  ngOnInit() {
+    this.date = this.energyMixPerDay.date;
+    this.cleanEnergyPercentage = this.energyMixPerDay.cleanEnergyPercentage;
+    this.labels = this.energyMixPerDay.getFuelLabels().map(label => String(label[0].toUpperCase() + label.slice(1)));
+    this.percentages = this.energyMixPerDay.getFuelPercentages();
+
   }
 
   ngOnDestroy(): void {
@@ -87,11 +101,11 @@ export class EnergyMixChart implements OnDestroy {
     const config: ChartConfiguration = {
       type: 'pie',
       data: {
-        labels: ['a', 'b', 'c', 'd', 'e', 'f'],
+        labels: this.labels,
         datasets: [{
           label: `Percentage`,
-          data: [11, 33, 21, 9, 2, 23],
-          backgroundColor: ['red', 'green', 'blue', 'yellow', 'pink', 'orange'],
+          data: this.percentages,
+          backgroundColor: this.mapColorsToLabels(this.labels)/*Object.values(this.energyColorMap)*/,
           borderColor: 'white',
           borderWidth: 1
         }]
@@ -109,4 +123,7 @@ export class EnergyMixChart implements OnDestroy {
     this.chart = new Chart(ctx, config);
   }
 
+  mapColorsToLabels(labels: string[]): string[] {
+    return labels.map(label => this.energyColorMap[label] || '#000000');
+  } 
 }

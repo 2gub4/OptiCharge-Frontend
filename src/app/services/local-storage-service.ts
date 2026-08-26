@@ -14,10 +14,10 @@ export class LocalStorageService {
         }
     }
 
-    loadItem(key: string, defaultVal: any): any {
+    loadItem(key: string): any | null {
         if (!this.isBrowser) return;
         const item = localStorage.getItem(key)
-        return item ? item : defaultVal;
+        return item ? item : null;
     }
 
 }

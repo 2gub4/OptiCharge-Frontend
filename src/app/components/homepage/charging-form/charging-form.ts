@@ -1,8 +1,6 @@
-import { Component, Output, EventEmitter } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { Component, model, output, computed } from '@angular/core';
 
 @Component({
-  imports: [ ReactiveFormsModule ],
   selector: 'app-charging-form',
   styleUrl: './charging-form.css',
   templateUrl: './charging-form.html',
@@ -10,39 +8,30 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 })
 export class ChargingForm {
   protected readonly options = [ 1, 2, 3, 4, 5, 6 ];
-  protected currentIndex = 0;
   
-  protected chargingDurationHours = new FormControl<number>(this.options[this.currentIndex], { nonNullable: true });
+  duration = model<number>(1);
+  calculate = output<void>();
 
-  @Output() durationSelected = new EventEmitter<number>();
+  protected currentIndex = computed(() => {
+    const index = this.options.indexOf(Number(this.duration()));
+    return index !== -1 ? index : 0;
+  });
 
   prev(): void {
-    if (!this.isFirst()) {
-      this.currentIndex--;
-      this.updateControl();
+    const idx = this.currentIndex();
+    if (idx > 0) {
+      this.duration.set(this.options[idx - 1]);
     }
   }
 
   next(): void {
-    if (!this.isLast()) {
-      this.currentIndex++;
-      this.updateControl();
+    const idx = this.currentIndex();
+    if (idx < this.options.length - 1) {
+      this.duration.set(this.options[idx + 1]);
     }
   }
 
-  isFirst(): boolean {
-    return this.currentIndex === 0;
-  }
-
-  isLast(): boolean {
-    return this.currentIndex === this.options.length - 1;
-  }
-
-  updateControl(): void {
-    this.chargingDurationHours.setValue(this.options[this.currentIndex]);
-  }
-
   onSubmit(): void {
-    this.durationSelected.emit(this.chargingDurationHours.value);
+    this.calculate.emit();
   }
 }

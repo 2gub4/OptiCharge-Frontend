@@ -1,11 +1,17 @@
 <footer>
-    <div class="footer-it" style="font-weight: 500;">OptiCharge Sp. z o.o.</div>
+    <div class="footer-it" id="copyright" style="font-weight: 500;"> © {{currentYear}} <span style="font-size: larger;">OptiCharge Sp. z o.o.</span>&nbsp;&nbsp;| All rigths reserved.</div>
     <div class="footer-it links-container">
-        <span class="links-label">Links</span>
-        <ul id="links-ul">
-            @for (link of links; track link[0]) {
-                <li><a href="{{link[1]}}" target="_blank">{{link[0]}}</a></li>
+        <span class="links-label">Project:</span>
+        <div class="links">
+        <!--<ul id="links-ul">-->
+            @for (link of links; track link[2]) {
+                <!-- <li><a href="{{link[1]}}" target="_blank">{{link[0]}}</a></li> -->
+                <a href="{{link[1]}}" target="_blank">{{link[0]}}</a>
+                @if (link[2] !== links.length-1) {
+                    <div class="sep"> | </div>
+                }
             }
-        </ul>
+        <!--</ul>-->
+        </div>
     </div>
 </footer>

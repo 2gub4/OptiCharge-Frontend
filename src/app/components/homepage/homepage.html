@@ -2,24 +2,27 @@
     <div class="energy-mix-forecast">
         <h2>Energy mix forecast</h2>
         <div class="forecast-charts">
-            @for (it of its; track it) {
-                <app-energy-mix-chart></app-energy-mix-chart>
+            @for (mixPerDay of chartData(); track mixPerDay) {
+                <app-energy-mix-chart [energyMixPerDay]="mixPerDay"></app-energy-mix-chart>
             }
         </div>
     </div>
     <div class="optimal-time-slot-search">
-        <h2>Clean Energy Charging</h2>
-        <app-charging-form></app-charging-form>
+        <div class="info-section">
+            <h2>Clean Energy Charging</h2>
+            <p>Find the optimal time window to charge your EV based on GB's energy mix forecasted for the next two days.</p>
+            <p>Select desired charging duration below to maximise percentage of clean energy used for charging.</p>
+        </div>
+        <app-charging-form 
+            [(duration)]="currentDuration" 
+            (durationChange)="onDurationChange()">
+        </app-charging-form>
+        <!--(calculate)="getOptimalChargingTimeSlot()"-->
+        @if (timeSlotData() !== null) {
+            <app-time-slot-info [suggestedChargingTime]="timeSlotData()"></app-time-slot-info>
+        }
+        @if (chartData()) {
+            <p class="disclaimer">* note that data from {{chartData()![2].date | date:'dd.MM.yyyy'}} may be incomplete!</p>
+        }
     </div>
 </div>
-<button (click)="getForecastData()" [disabled]="isLoading" style="background: var(--green-gradient);">TEST API CONNECTION</button>
-
-@if (isLoading) {
-    <p>Trwa pobieranie prognozy...</p>
-} @else if (apiResult !== null) {
-    <div class="result-display">
-        <p>{{apiResult}}</p>
-    </div>
-} @else if (hasError) {
-    <p style="color: red;">Wystąpił błąd podczas pobierania danych.</p> 
-}
