@@ -15,7 +15,7 @@
         </div>
         <app-charging-form 
             [(duration)]="currentDuration" 
-            (durationChange)="onDurationChange()">
+            (durationChange)="onDurationChange($event)">
         </app-charging-form>
         <!--(calculate)="getOptimalChargingTimeSlot()"-->
         @if (timeSlotData() !== null) {
